@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#143d38">
+  <title>ITMS One — Community Edition</title>
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="./" aria-label="ITMS One Community Edition home">
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span><strong>ITMS One</strong><small>Community Edition</small></span>
+      </a>
+      <span class="demo-pill"><span></span> Portfolio demo</span>
+    </div>
+  </header>
+  <main class="page">
+    <section class="intro">
+      <div><h1>Records workspace</h1><p>Organize document records and create consistent printable summaries.</p></div>
+      <button class="primary" id="add-record"><span aria-hidden="true">＋</span> New record</button>
+    </section>
+    <div class="notice"><strong>Demo data only.</strong> Records are stored in this browser. Do not enter confidential information.</div>
+    <section class="metrics" aria-label="Record overview">
+      <article class="metric"><span>Total records</span><strong id="stat-total">0</strong></article>
+      <article class="metric"><span>In progress</span><strong id="stat-open">0</strong></article>
+      <article class="metric"><span>Completed</span><strong id="stat-completed">0</strong></article>
+    </section>
+    <section class="panel" aria-labelledby="records-heading">
+      <div class="panel-head">
+        <div><h2 id="records-heading">Record register</h2><p id="result-count" aria-live="polite">0 records</p></div>
+        <button class="secondary" id="export-records">Export JSON</button>
+      </div>
+      <div class="filters">
+        <label class="search"><span>Search records</span><input id="search" type="search" placeholder="Search title, reference or owner…"></label>
+        <label><span>Type</span><select id="filter-type"><option value="">All types</option><option>Request</option><option>Service record</option><option>Document record</option></select></label>
+        <label><span>Status</span><select id="filter-status"><option value="">All statuses</option><option>Draft</option><option>In progress</option><option>Completed</option></select></label>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th>Record</th><th>Type</th><th>Owner</th><th>Date</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="record-list"></tbody></table>
+        <p class="empty" id="empty" hidden>No records match your filters.</p>
+      </div>
+      <div class="panel-footer"><button class="link-button" id="reset-data">Reset demo data</button><span id="storage-status" role="status">Saved to this browser</span></div>
+    </section>
+    <p class="footer-text">Standalone educational prototype · No account, server, or company records.</p>
+  </main>
+  <dialog id="record-dialog" aria-labelledby="record-dialog-title">
+    <form id="record-form">
+      <div class="dialog-header"><h2 id="record-dialog-title">New record</h2><button class="icon-button" type="button" id="close-form" aria-label="Close">×</button></div>
+      <div class="dialog-content">
+        <label>Title<input name="title" maxlength="100" required placeholder="e.g. Equipment inspection"></label>
+        <div class="field-grid">
+          <label>Type<select name="type" required><option>Request</option><option>Service record</option><option>Document record</option></select></label>
+          <label>Status<select name="status" required><option>Draft</option><option>In progress</option><option>Completed</option></select></label>
+          <label>Owner<input name="owner" maxlength="80" required placeholder="e.g. Demo Team"></label>
+          <label>Date<input name="date" type="date" required></label>
+        </div>
+        <label>Notes<textarea name="notes" rows="4" maxlength="1500" placeholder="Optional summary or notes"></textarea></label>
+        <p id="form-error" class="error" role="alert" hidden></p>
+      </div>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancel-form">Cancel</button><button type="submit" class="primary">Save record</button></div>
+    </form>
+  </dialog>
+  <dialog id="preview-dialog" aria-labelledby="preview-title">
+    <div class="dialog-header"><h2 id="preview-title">Record summary</h2><button class="icon-button" id="close-preview" aria-label="Close">×</button></div>
+    <div class="dialog-content" id="preview-content"></div>
+    <div class="dialog-actions"><button class="secondary" id="cancel-preview">Close</button><button class="primary" id="print-record">Print / Save PDF</button></div>
+  </dialog>
+  <article id="print-view" aria-hidden="true"></article>
+  <template id="summary-template">
+    <section class="summary"><div class="summary-heading"><span>ITMS ONE / DEMO</span><h2>Record summary</h2><p>Fictional sample document · not an official form</p></div><h3 data-field="title"></h3><dl><dt>Reference</dt><dd data-field="id"></dd><dt>Type</dt><dd data-field="type"></dd><dt>Owner</dt><dd data-field="owner"></dd><dt>Date</dt><dd data-field="date"></dd><dt>Status</dt><dd data-field="status"></dd></dl><h3>Notes</h3><p data-field="notes" class="summary-notes"></p></section>
+  </template>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

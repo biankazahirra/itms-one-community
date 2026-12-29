@@ -53,4 +53,4 @@ This community edition was independently built as a simplified portfolio demonst
 
 ## Development context
 
-The project demonstrates workflow analysis, structured record design, input validation, and document generation. It is an AI-assisted portfolio implementation: the demo is intended for learning, review, and discussion of the underlying workflow and technical choices.
+The project demonstrates workflow analysis, structured record design, input validation, and document generation. The demo is intended for learning, review, and discussion of the underlying workflow and technical choices.

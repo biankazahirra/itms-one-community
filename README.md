@@ -1,5 +1,7 @@
 # ITMS One — Community Edition
 
+> **Full-stack portfolio project:** This standalone prototype has been superseded by [OpsLedger](https://github.com/biankazahirra/opsledger), which includes the Laravel application, original workflow interface, document generation, and fictional sample data.
+
 A standalone portfolio prototype for turning repetitive document-management activities into a consistent digital workflow. This demo demonstrates the general concept using entirely fictional sample records.
 
 **[Open the live demo](https://biankazahirra.github.io/itms-one-community/)** — try the workflow directly in your browser, no setup needed.
